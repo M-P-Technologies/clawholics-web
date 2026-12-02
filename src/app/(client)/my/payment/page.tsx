@@ -2,7 +2,7 @@
 
 import { BOOKING_STEPS } from "@/lib/client/bookingSteps";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Wallet } from "lucide-react";
 import clsx from "clsx";
 import qrPhLogo from "@/assets/logo/qr_ph.png";
 import { AlertDialog } from "@/components/organisms";
@@ -71,7 +71,11 @@ export default function Payment() {
                     <span className="flex min-w-0 items-center gap-3">
                       {/* Decorative: the name is written next to it */}
                       <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-crimson-light bg-white p-2">
-                        <Image src={qrPhLogo} alt="" width={40} height={40} className="h-full w-full object-contain" />
+                        {code === "QRPH" ? (
+                          <Image src={qrPhLogo} alt="" width={40} height={40} className="h-full w-full object-contain" />
+                        ) : (
+                          <Wallet aria-hidden className="h-full w-full text-crimson-ink" />
+                        )}
                       </span>
                       <span className="flex min-w-0 flex-col">
                         <span className="font-bold">{label}</span>

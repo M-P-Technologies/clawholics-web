@@ -8,11 +8,13 @@ export const PAYMENT_METHOD_LABELS: Record<string, string> = {
   QRPH: "QR Ph",
 };
 
-// The only way to pay on the payment screen: customers scan a QR Ph code with any bank or
-// e-wallet app. The salon's enabled channels from /settings/payment are narrowed to these.
-export const OFFERED_PAYMENT_METHODS = ["QRPH"];
+// The ways to pay on the payment screen, in the order shown: a QR Ph code scanned with any bank
+// or e-wallet app, or GCash. The salon's enabled channels from /settings/payment are narrowed
+// to these (QR Ph is the fallback and always on).
+export const OFFERED_PAYMENT_METHODS = ["QRPH", "GCASH"];
 
 // A line under the method's name
 export const PAYMENT_METHOD_HINTS: Record<string, string> = {
   QRPH: "Scan with any bank or e-wallet app",
+  GCASH: "Pay with your GCash account",
 };

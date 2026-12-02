@@ -114,8 +114,11 @@ export function usePayment() {
   useEffect(() => {
     if (settings.isError) console.error("Failed to load payment methods:", settings.error);
   }, [settings.isError, settings.error]);
-  const online = (settings.data?.payment_methods ?? []).filter((m) => OFFERED_PAYMENT_METHODS.includes(m) && Object.hasOwn(PAYMENT_METHOD_LABELS, m));
-  const enabledMethods = online.length > 0 ? online : OFFERED_PAYMENT_METHODS;
+  const saved = settings.data?.payment_methods ?? [];
+  // QR Ph is always on (Settings keeps it ticked); the others show only once ticked, in the offered order
+  const online = OFFERED_PAYMENT_METHODS.filter((m) => (m === "QRPH" || saved.includes(m)) && Object.hasOwn(PAYMENT_METHOD_LABELS, m));
+  // Until the settings load, QR Ph alone shows rather than methods that may be off
+  const enabledMethods = settings.data ? online : OFFERED_PAYMENT_METHODS.slice(0, 1);
   const enabledKey = enabledMethods.join(",");
   // What the payment page quotes: the deposit set in Admin > Settings, split into its fee and what comes off the bill
   const deposit = settings.data ? depositTerms(settings.data.downpayment_amount) : null;

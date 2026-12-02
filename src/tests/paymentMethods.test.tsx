@@ -11,10 +11,27 @@ vi.mock("@/lib/router", () => ({ Link: ({ to, children }: { to: string; children
 vi.mock("@/components/features/client/shell/ClientScreen", () => ({ default: ({ children }: { children: React.ReactNode }) => <div>{children}</div> }));
 
 describe("payment methods", () => {
-  it("QR Ph is the only way to pay, and what the screen falls back to", () => {
-    expect(OFFERED_PAYMENT_METHODS).toEqual(["QRPH"]);
+  it("QR Ph (the fallback) and GCash are the ways to pay", () => {
+    expect(OFFERED_PAYMENT_METHODS).toEqual(["QRPH", "GCASH"]);
     expect(PAYMENT_METHOD_LABELS.QRPH).toBe("QR Ph");
+    expect(PAYMENT_METHOD_LABELS.GCASH).toBe("GCash");
     expect(PAYMENT_METHOD_HINTS.QRPH).toMatch(/bank or e-wallet/i);
+  });
+
+  it("shows GCash beside QR Ph when it's on", () => {
+    hook.mockReturnValue({
+      methods: [
+        { code: "QRPH", label: "QR Ph", hint: PAYMENT_METHOD_HINTS.QRPH },
+        { code: "GCASH", label: "GCash", hint: PAYMENT_METHOD_HINTS.GCASH },
+      ],
+      toggleAgree: () => {}, method: "QRPH", setMethod: () => {}, agree: false, loading: false, isInvalid: false,
+      timeLeft: "10:00", modalOpen: false, modalTitle: "", modalMessage: "", modalAction: undefined, modalButtonText: "OK",
+      appointment: { service_name: "Hard Gel", nailist_name: "Max", appointment_date: "2026-10-20", appointment_time: "9:00 AM - 11:00 AM" },
+    });
+    render(<Payment />);
+    const group = screen.getByRole("radiogroup", { name: "Payment method" });
+    expect(group.querySelectorAll("[role=radio]")).toHaveLength(2);
+    expect(group).toHaveTextContent("GCash");
   });
 
   it("shows one QR Ph choice, already selected, with its logo", () => {
