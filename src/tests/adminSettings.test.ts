@@ -3,18 +3,18 @@ import { DEFAULT_POLICY as POLICY } from "@/lib/policy";
 import { fromForm, sameForm, settingsProblem, settingsProblemIn, toForm } from "@/lib/admin/settings";
 
 describe("admin settings form", () => {
-  const form = toForm({ downpayment_amount: 500, payment_methods: ["GCASH", "MANUAL", "QRPH"], birthday_discount_pct: 20, loyalty_stamps_required: 8, booking_hold_minutes: 5, booking_min_notice_hours: 2, booking_max_advance_days: 30, booking_reminders_enabled: true, rebook_nudge_days: 0, ...POLICY });
+  const form = toForm({ downpayment_amount: 500, payment_methods: ["GCASH", "PAYMAYA", "MANUAL", "QRPH"], birthday_discount_pct: 20, loyalty_stamps_required: 8, booking_hold_minutes: 5, booking_min_notice_hours: 2, booking_max_advance_days: 30, booking_reminders_enabled: true, rebook_nudge_days: 0, ...POLICY });
 
   it("keeps only the ways to pay the site has screens for", () => {
-    expect(form).toEqual({ downpayment: "500", methods: ["QRPH", "MANUAL"], birthdayPct: "20", stampsRequired: "8", holdMinutes: "5", noticeHours: "2", advanceDays: "30", reminders: true, rebookDays: "0", changeWindowHours: "72", lateFee1Minutes: "15", lateFee1Amount: "100", lateFee2Minutes: "20", lateFee2Amount: "150", lateCancelMinutes: "25" });
+    expect(form).toEqual({ downpayment: "500", methods: ["QRPH", "GCASH", "MANUAL"], birthdayPct: "20", stampsRequired: "8", holdMinutes: "5", noticeHours: "2", advanceDays: "30", reminders: true, rebookDays: "0", changeWindowHours: "72", lateFee1Minutes: "15", lateFee1Amount: "100", lateFee2Minutes: "20", lateFee2Amount: "150", lateCancelMinutes: "25" });
   });
 
   it("turns the form back into the settings to save", () => {
-    expect(fromForm(form)).toEqual({ downpayment_amount: 500, payment_methods: ["QRPH", "MANUAL"], birthday_discount_pct: 20, loyalty_stamps_required: 8, booking_hold_minutes: 5, booking_min_notice_hours: 2, booking_max_advance_days: 30, booking_reminders_enabled: true, rebook_nudge_days: 0, ...POLICY });
+    expect(fromForm(form)).toEqual({ downpayment_amount: 500, payment_methods: ["QRPH", "GCASH", "MANUAL"], birthday_discount_pct: 20, loyalty_stamps_required: 8, booking_hold_minutes: 5, booking_min_notice_hours: 2, booking_max_advance_days: 30, booking_reminders_enabled: true, rebook_nudge_days: 0, ...POLICY });
   });
 
   it("treats the same ways to pay in another order as unchanged", () => {
-    expect(sameForm(form, { ...form, methods: ["MANUAL", "QRPH"] })).toBe(true);
+    expect(sameForm(form, { ...form, methods: ["MANUAL", "GCASH", "QRPH"] })).toBe(true);
     expect(sameForm(form, { ...form, birthdayPct: "25" })).toBe(false);
     expect(sameForm(form, { ...form, holdMinutes: "10" })).toBe(false);
     expect(sameForm(form, { ...form, noticeHours: "4" })).toBe(false);

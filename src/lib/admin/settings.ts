@@ -46,6 +46,7 @@ export const SETTINGS_TABS: { value: SettingsTab; label: string }[] = [
 /** The ways to pay the downpayment the site has screens for, by their payment_methods code */
 export const PAYMENT_METHOD_CHOICES = [
   { value: "QRPH", label: "QR Ph (online)", hint: "Always on. Clients pay on the payment page by scanning a QR code with any bank or e-wallet app, through Xendit." },
+  { value: "GCASH", label: "GCash (online)", hint: "Clients pay with their GCash account on the payment page, through Xendit. GCash must be activated on the salon's Xendit account first, or the payment fails." },
   { value: "MANUAL", label: "Payment proof", hint: "Clients pay outside the site and upload a photo of the receipt, which an admin reviews." },
 ];
 
