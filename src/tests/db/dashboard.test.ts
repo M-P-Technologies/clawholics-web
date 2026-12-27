@@ -494,12 +494,16 @@ describe.skipIf(!TEST_DATABASE_URL)("dashboard (Postgres)", () => {
       expect(d.rates.leadConversion).toEqual({ value: 2 / 4, previous: 1 }); // Ana, Bea of Ana, Bea, F, G
       expect(d.leads).toEqual({ accounts: 4, booked: 2 });
 
+      // The route reads today's date, and these are only warm leads for 60 days
+      vi.useFakeTimers({ toFake: ["Date"] });
+      vi.setSystemTime(NOW);
       as("user_admin");
       const list = await callRoute(handlers.listWarmLeads, "/api/leads");
       expect(list.body).toEqual({ clerkIds: ["user_f", "user_g", "user_i"] });
       as("user_a");
       expect((await callRoute(handlers.listWarmLeads, "/api/leads")).status).toBe(403);
     } finally {
+      vi.useRealTimers();
       await db`delete from appointments where user_id in (${G}, ${I})`;
       await db`delete from users where id in (${F}, ${G}, ${H}, ${I})`;
     }
