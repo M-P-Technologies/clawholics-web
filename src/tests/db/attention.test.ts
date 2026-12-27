@@ -126,9 +126,16 @@ describe.skipIf(!TEST_DATABASE_URL)("the Needs attention queue (Postgres)", () =
     for (const q of ["page=0", "page=x", "pageSize=0", "pageSize=51", "page=1.5"]) {
       expect((await callRoute(getAttention, `/api/attention?tab=all&${q}`)).status).toBe(400);
     }
-    const res = await callRoute(getAttention, "/api/attention?tab=leads&page=1&pageSize=1");
-    expect(res.status).toBe(200);
-    expect(res.body).toMatchObject({ page: 1, pageSize: 1, total: 1 });
+    // The route reads today's date, and Cara is only a warm lead for 60 days
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(NOW);
+    try {
+      const res = await callRoute(getAttention, "/api/attention?tab=leads&page=1&pageSize=1");
+      expect(res.status).toBe(200);
+      expect(res.body).toMatchObject({ page: 1, pageSize: 1, total: 1 });
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   // Last: it adds leads the tests above would see
